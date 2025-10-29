@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Elegant To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="container">
+    <h1>My To-Do List</h1>
+    <p class="subtitle">Organize your day beautifully ✨</p>
+
+    <div class="input-area">
+      <input type="text" id="taskInput" placeholder="💭 Add a new task...">
+      <button id="addBtn">➕ Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const addBtn = document.getElementById('addBtn');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+
+    addBtn.addEventListener('click', addTask);
+    taskInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addTask();
+    });
+
+    function addTask() {
+      const taskText = taskInput.value.trim();
+      if (taskText === '') {
+        alert('Please enter a task!');
+        return;
+      }
+
+      const li = document.createElement('li');
+      li.classList.add('task-item');
+
+      const span = document.createElement('span');
+      span.textContent = '📝 ' + taskText;
+
+      // Tombol selesai
+      const doneBtn = document.createElement('button');
+      doneBtn.textContent = '✅';
+      doneBtn.classList.add('done-btn');
+      doneBtn.onclick = function() {
+        li.classList.toggle('completed');
+      };
+
+      // Tombol hapus
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = '🗑️';
+      deleteBtn.classList.add('delete-btn');
+      deleteBtn.onclick = function() {
+        taskList.removeChild(li);
+      };
+
+      li.appendChild(span);
+      li.appendChild(doneBtn);
+      li.appendChild(deleteBtn);
+      taskList.appendChild(li);
+
+      taskInput.value = '';
+    }
+  </script>
+
+</body>
+</html>
+
